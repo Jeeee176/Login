@@ -1,0 +1,231 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   LoginModule — style.css
+   Modern, professional design with responsive layout and smooth interactions.
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Color Palette & Variables ──────────────────────────────────────────────── */
+:root {
+  --brand: #315bd6;
+  --brand-dark: #2347b6;
+  --ink: #17213b;
+  --muted: #64748b;
+  --success: #198754;
+  --warning: #ffc107;
+  --danger: #dc3545;
+  --bg-light: #f8fbff;
+  --border-light: #d8e0ee;
+  --radius-card: 1.25rem;
+  --radius-sm: 0.55rem;
+  --shadow-card: 0 8px 40px rgba(0, 0, 0, 0.08);
+  --transition-base: 0.2s ease;
+}
+
+/* ── Reset & Base ───────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+body {
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Auth Pages (Login / Forgot Password) ──────────────────────────────────── */
+.auth-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, #dbeafe 0, transparent 36%),
+    linear-gradient(135deg, #f8fbff, #eef2ff);
+}
+
+/* Centers the auth card both vertically and horizontally */
+.auth-wrapper {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+/* Auth card container */
+.auth-card {
+  width: 100%;
+  max-width: 480px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Brand logo mark (e.g. "LM") */
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.85rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand), #7c3aed);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+/* Smaller brand mark for the dashboard navbar */
+.brand-mark-sm {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+}
+
+/* ── Form Controls ──────────────────────────────────────────────────────────── */
+.form-control {
+  border-color: var(--border-light);
+  padding: 0.72rem 0.9rem;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.form-control:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 0.25rem rgba(49, 91, 214, 0.14);
+}
+
+/* Input group for password toggle buttons */
+.input-group .form-control-lg {
+  border-right: 0;
+}
+
+.input-group .toggle-password {
+  border-color: var(--border-light);
+  background: #fff;
+  transition: background var(--transition-base);
+}
+
+.input-group .toggle-password:hover {
+  background: #f1f5f9;
+}
+
+.input-group .toggle-password:focus {
+  box-shadow: 0 0 0 0.25rem rgba(49, 91, 214, 0.14);
+  border-color: var(--brand);
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────────── */
+.btn-primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  transition: transform var(--transition-base), background var(--transition-base), box-shadow var(--transition-base);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(49, 91, 214, 0.25);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-outline-danger {
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.btn-outline-danger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
+}
+
+/* ── Dashboard Page ─────────────────────────────────────────────────────────── */
+.dashboard-page {
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+/* Dashboard info card */
+.dashboard-card {
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* Account details definition list */
+.account-details dt {
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.account-details dd {
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+/* Session timer in navbar */
+#sessionTimer {
+  min-width: 120px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Navbar ─────────────────────────────────────────────────────────────────── */
+.navbar {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* ── Password Strength Meter ────────────────────────────────────────────────── */
+#passwordStrength {
+  height: 4px;
+  border-radius: 4px;
+  background: #e9ecef;
+  overflow: hidden;
+}
+
+#strengthBar {
+  height: 100%;
+  width: 0%;
+  transition: width 0.3s ease, background 0.3s ease;
+  border-radius: 4px;
+}
+
+/* ── Alert Animations ───────────────────────────────────────────────────────── */
+.alert {
+  animation: slideDown 0.35s ease forwards;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Eye Icon (Password Toggle) ─────────────────────────────────────────────── */
+.eye-icon {
+  display: block;
+  transition: opacity var(--transition-base);
+}
+
+/* ── Responsive Tweaks ──────────────────────────────────────────────────────── */
+@media (max-width: 575.98px) {
+  .auth-card .card-body {
+    padding: 1.75rem !important;
+  }
+
+  .navbar-brand {
+    font-size: 1rem;
+  }
+
+  .account-details dt,
+  .account-details dd {
+    margin-bottom: 0.4rem;
+  }
+
+  .account-details dd {
+    margin-bottom: 0.75rem;
+  }
+}
+
